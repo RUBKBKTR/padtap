@@ -269,4 +269,40 @@ public class EngineTest {
         steps(5, new int[]{A}, Z);
         assertEquals(n, rec.ev.size());
     }
+
+    @Test
+    public void rotationTurnsStickAndDpad() {
+        Model.Profile p = new Model.Profile("t");
+        p.sticks[0].mode = Model.S_JOY;
+        p.sticks[0].cx = 0.5f;
+        p.sticks[0].cy = 0.5f;
+        p.sticks[0].radius = 0.1f;
+        p.sticks[0].dead = 0f;
+        p.rot = 1; // right 90: stick up -> screen right
+        make(p);
+        step(new int[0], new float[]{0, -1, 0, 0});
+        step(new int[0], new float[]{0, -1, 0, 0});
+        assertEquals("M0@600,1000", rec.last());
+        step(new int[0], Z);
+        p.rot = 3; // left 90: stick up -> screen left
+        step(new int[0], new float[]{0, -1, 0, 0});
+        step(new int[0], new float[]{0, -1, 0, 0});
+        assertEquals("M0@400,1000", rec.last());
+        step(new int[0], Z);
+        p.rot = 2; // 180: stick right -> screen left
+        step(new int[0], new float[]{1, 0, 0, 0});
+        step(new int[0], new float[]{1, 0, 0, 0});
+        assertEquals("M0@400,1000", rec.last());
+    }
+
+    @Test
+    public void rotationAppliesToCursorDpad() {
+        Model.Profile p = Model.Profile.defaults("t");
+        p.rot = 1;
+        make(p);
+        float x0 = e.cur[0][0], y0 = e.cur[0][1];
+        steps(10, new int[]{UP}, Z); // D-pad up -> screen right
+        assertTrue(e.cur[0][0] > x0);
+        assertEquals(y0, e.cur[0][1], 0.01f);
+    }
 }

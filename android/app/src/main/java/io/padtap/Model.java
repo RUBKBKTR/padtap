@@ -48,6 +48,8 @@ final class Model {
         String name;
         final LinkedHashMap<Integer, Btn> btns = new LinkedHashMap<>();
         final Stick[] sticks = {new Stick(S_CURSOR, 0.25f, 0.7f), new Stick(S_OFF, 0.75f, 0.7f)};
+        /** pad orientation: quarter turns clockwise (0..3) applied to stick / D-pad directions */
+        int rot = 0;
 
         Profile(String name) {
             this.name = name;
@@ -59,6 +61,23 @@ final class Model {
             return p;
         }
     }
+
+    /** Rotates a direction (x right, y down) by {@code rot} quarter turns clockwise. */
+    static float[] rotate(int rot, float x, float y) {
+        switch (((rot % 4) + 4) % 4) {
+            case 1: return new float[]{-y, x};
+            case 2: return new float[]{-x, -y};
+            case 3: return new float[]{y, -x};
+            default: return new float[]{x, y};
+        }
+    }
+
+    static final String[] ROT_LABELS = {"なし", "右90°", "180°", "左90°"};
+    static final String[] ROT_HINTS = {
+            "スティックの↑は画面の↑",
+            "スティックの↑が画面の→になる（ゲームが右に倒れて表示されるとき）",
+            "上下左右が逆になる",
+            "スティックの↑が画面の←になる（ゲームが左に倒れて表示されるとき）"};
 
     static int cursorSide(int target) {
         return target == T_CUR_L ? 0 : target == T_CUR_R ? 1 : -1;

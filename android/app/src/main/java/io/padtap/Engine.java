@@ -190,11 +190,13 @@ final class Engine {
             dy = dpad(nowSet, 0x221) - dpad(nowSet, 0x220);
         }
         dpHold = (dx != 0 || dy != 0) ? dpHold + dt : 0;
+        float[] dr = Model.rotate(prof.rot, dx, dy);
 
         for (int s = 0; s < 2; s++) {
             float x = axes != null && axes.length > 2 * s + 1 ? axes[2 * s] : 0;
             float y = axes != null && axes.length > 2 * s + 1 ? axes[2 * s + 1] : 0;
-            if (stick(s, x, y, s == ds ? dx : 0, s == ds ? dy : 0, dt)) changed = true;
+            float[] r = Model.rotate(prof.rot, x, y);
+            if (stick(s, r[0], r[1], s == ds ? dr[0] : 0, s == ds ? dr[1] : 0, dt)) changed = true;
         }
         if (turbo(now)) changed = true;
         return changed;
@@ -225,7 +227,7 @@ final class Engine {
         return Math.min(1f, (mag - dead) / Math.max(0.01f, 1f - dead));
     }
 
-    private boolean stick(int s, float x, float y, int ddx, int ddy, float dt) {
+    private boolean stick(int s, float x, float y, float ddx, float ddy, float dt) {
         Model.Stick k = prof.sticks[s];
         float mag = (float) Math.hypot(x, y);
         float m = applyDead(mag, k.dead);

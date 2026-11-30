@@ -71,6 +71,7 @@ public class OverlayService extends Service implements Pad.View {
     private boolean panelShown;
     private long panelClosedAt;
     private TextView panelStatus, panelProfile;
+    private LinearLayout panelRotBox;
 
     private Toast toast;
 
@@ -665,6 +666,13 @@ public class OverlayService extends Service implements Pad.View {
         hintHeader("設定したいボタンを押してね",
                 "コントローラーのボタンを押すと、そのボタンの設定が出るよ\nマークはドラッグで移動／タップで選択\nプロファイル: " + p.name);
         hint.addView(chips("スティック", new String[]{"左スティック", "右スティック"}, -1, pad::selectStick));
+        hint.addView(chips("パッドの向き", Model.ROT_LABELS, p.rot, i -> {
+            p.rot = i;
+            pad.changed();
+        }));
+        TextView rh = text(Model.ROT_HINTS[p.rot], 11, 0xFF8890A8, false);
+        rh.setPadding(0, px(3), 0, 0);
+        hint.addView(rh);
         footer(false, v -> {
             pad.setSetup(false);
             showPanel(true);
@@ -926,6 +934,10 @@ public class OverlayService extends Service implements Pad.View {
         pr.addView(addB, margins(-2, -2, 6, 0, 0, 0));
         panel.addView(pr);
 
+        panelRotBox = new LinearLayout(this);
+        panelRotBox.setOrientation(LinearLayout.VERTICAL);
+        panel.addView(panelRotBox, margins(-1, -2, 0, 2, 0, 4));
+
         panel.addView(check("カーソル・タップ表示", pad.cfg.showCursor, (b, v) -> {
             pad.cfg.showCursor = v;
             pad.cfg.save();
@@ -966,6 +978,13 @@ public class OverlayService extends Service implements Pad.View {
         panelStatus.setText(st);
         Model.Profile p = pad.cfg.p();
         panelProfile.setText(p.name + "  (" + (pad.cfg.current + 1) + "/" + pad.cfg.profiles.size() + ")");
+        panelRotBox.removeAllViews();
+        panelRotBox.addView(chips("パッドの向き", Model.ROT_LABELS, p.rot, i -> {
+            pad.cfg.p().rot = i;
+            pad.changed();
+            refreshPanel();
+        }));
+        panelRotBox.addView(text(Model.ROT_HINTS[p.rot], 11, 0xFF8890A8, false), margins(-2, -2, 0, 3, 0, 0));
     }
 
     // ---------------- Pad.View ----------------

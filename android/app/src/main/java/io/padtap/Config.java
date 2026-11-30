@@ -109,6 +109,7 @@ final class Config {
                 if (cs != null) for (int j = 0; j < cs.length(); j++) p.btns.put(cs.getInt(j), new Model.Btn(Model.T_CUR_L));
                 p.sticks[0].speed = oldSpeed;
             }
+            p.rot = q.optInt("rot", 0);
             JSONArray ss = q.optJSONArray("sticks");
             if (ss != null) {
                 for (int s = 0; s < 2 && s < ss.length(); s++) {
@@ -167,6 +168,7 @@ final class Config {
                 ss.put(j);
             }
             q.put("sticks", ss);
+            q.put("rot", p.rot);
             a.put(q);
         }
         o.put("profiles", a);
