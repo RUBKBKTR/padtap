@@ -1,0 +1,276 @@
++ adb install -r shizuku.apk
+Performing Streamed Install
+Success
++ adb install -r padtap.apk
+Performing Streamed Install
+Success
+++ head -1
+++ adb shell pm path moe.shizuku.privileged.api
+++ sed s/package://
+++ tr -d '\r'
++ SZ=/data/app/~~ZpIQdUZZQHlSB48nylbtZA==/moe.shizuku.privileged.api-LGv8AxI-JOXY1vfBcsrS0A==/base.apk
+++ dirname /data/app/~~ZpIQdUZZQHlSB48nylbtZA==/moe.shizuku.privileged.api-LGv8AxI-JOXY1vfBcsrS0A==/base.apk
++ adb shell /data/app/~~ZpIQdUZZQHlSB48nylbtZA==/moe.shizuku.privileged.api-LGv8AxI-JOXY1vfBcsrS0A==/lib/x86_64/libshizuku.so
+info: starter begin
+info: killing old process...
+info: apk path is /data/app/~~ZpIQdUZZQHlSB48nylbtZA==/moe.shizuku.privileged.api-LGv8AxI-JOXY1vfBcsrS0A==/base.apk
+info: starting server...
+info: shizuku_server pid is 3179
+info: shizuku_starter exit with 0
++ sleep 3
++ adb shell appops set io.padtap SYSTEM_ALERT_WINDOW allow
++ adb shell pm grant io.padtap android.permission.POST_NOTIFICATIONS
++ adb shell wm size 720x1440
++ adb shell wm density 300
++ sleep 2
+++ adb shell wm size
+++ tr -d '\r'
+++ tail -1
+++ sed 's/.*: //'
++ SIZE=720x1440
++ W=720
++ H=1440
++ adb shell am start -W -n io.padtap/.MainActivity
+Starting: Intent { cmp=io.padtap/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: io.padtap/.MainActivity
+TotalTime: 1912
+WaitTime: 1918
+Complete
++ sleep 3
++ adb exec-out screencap -p
++ python3 android/ci/ui.py 許可する --optional
+tap "許可する" at 360,476
++ sleep 3
++ adb exec-out screencap -p
++ python3 android/ci/ui.py '^(Allow all the time|常に許可)$' --optional
+tap "Allow all the time" at 360,793
++ sleep 3
++ adb exec-out screencap -p
++ python3 android/ci/ui.py 開始する
+tap "開始する" at 360,684
++ sleep 4
++ adb exec-out screencap -p
++ adb logcat -c
++ adb shell am start -W -n io.padtap/.ProbeActivity
+Starting: Intent { cmp=io.padtap/.ProbeActivity }
+Status: ok
+LaunchState: WARM
+Activity: io.padtap/.ProbeActivity
+TotalTime: 33
+WaitTime: 44
+Complete
++ sleep 2
+++ adb shell pm path io.padtap
+++ head -1
+++ sed s/package://
+++ tr -d '\r'
++ APK=/data/app/~~h0ljjw64Xbquh8-L4GBZSg==/io.padtap-UeeY9U-NDIE_lj9_08WRPQ==/base.apk
+++ dirname /data/app/~~h0ljjw64Xbquh8-L4GBZSg==/io.padtap-UeeY9U-NDIE_lj9_08WRPQ==/base.apk
++ LIB=/data/app/~~h0ljjw64Xbquh8-L4GBZSg==/io.padtap-UeeY9U-NDIE_lj9_08WRPQ==/lib/x86_64/libpadtap.so
++ adb shell 'CLASSPATH=/data/app/~~h0ljjw64Xbquh8-L4GBZSg==/io.padtap-UeeY9U-NDIE_lj9_08WRPQ==/base.apk app_process -Dpadtap.lib=/data/app/~~h0ljjw64Xbquh8-L4GBZSg==/io.padtap-UeeY9U-NDIE_lj9_08WRPQ==/lib/x86_64/libpadtap.so -Dpadtap.mode=pad /system/bin io.padtap.SelfTest'
++ PADPID=5160
++ sleep 11
++ adb exec-out screencap -p
++ wait 5160
++ cat pad.log
+pad fd=45
+T A-hold+drag
+T setup-on
+T select-X
+T place-X
+T setup-off
+T tap-X
+T done
++ sleep 1
++ adb exec-out screencap -p
++ adb shell input tap 690 576
++ sleep 2
++ adb exec-out screencap -p
++ python3 android/ci/ui.py ボタン配置を設定 --optional
+NOT FOUND: ボタン配置を設定
+[]
++ sleep 2
++ adb exec-out screencap -p
++ adb logcat -d -s PadTapProbe:I
++ adb logcat -d -s AndroidRuntime:E 'PadTapSvc:*' 'PadTapInj:*'
++ cat e2e-probe.log
+--------- beginning of main
+11-30 21:35:16.888  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=288 y=720
+11-30 21:35:17.147  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=302 y=720
+11-30 21:35:17.180  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=323 y=720
+11-30 21:35:17.197  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=345 y=720
+11-30 21:35:17.214  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=365 y=720
+11-30 21:35:17.247  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=391 y=720
+11-30 21:35:17.264  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=410 y=720
+11-30 21:35:17.280  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=423 y=720
+11-30 21:35:17.297  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=438 y=720
+11-30 21:35:17.314  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=452 y=720
+11-30 21:35:17.330  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=467 y=720
+11-30 21:35:17.347  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=481 y=720
+11-30 21:35:17.364  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=495 y=720
+11-30 21:35:17.380  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=511 y=720
+11-30 21:35:17.633  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=525 y=720
+11-30 21:35:17.653  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=561 y=720
+11-30 21:35:17.669  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=576 y=720
+11-30 21:35:17.687  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=597 y=720
+11-30 21:35:17.702  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=607 y=720
+11-30 21:35:17.718  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=623 y=720
+11-30 21:35:17.735  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=638 y=720
+11-30 21:35:17.751  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=649 y=720
+11-30 21:35:17.768  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=668 y=720
+11-30 21:35:17.785  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=681 y=720
+11-30 21:35:17.801  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=692 y=720
+11-30 21:35:17.818  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=711 y=720
+11-30 21:35:17.836  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=723 y=720
+11-30 21:35:17.851  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=723 y=720
+11-30 21:35:17.867  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=723 y=720
+11-30 21:35:17.885  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=723 y=720
+11-30 21:35:17.897  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=719 y=720
+11-30 21:35:18.133  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=719 y=720
+11-30 21:35:27.090  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=719 y=720
+11-30 21:35:27.483  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=719 y=720
+++ grep -c 'touch ACTION_DOWN' e2e-probe.log
++ n=2
++ echo 'E2E touch downs: 2'
+E2E touch downs: 2
++ grep -q 'touch ACTION_MOVE' e2e-probe.log
++ '[' 2 -ge 2 ']'
++ echo 'E2E PASS'
+E2E PASS
++ adb shell input tap 20 1410
++ sleep 1
++ adb shell am start -W -n io.padtap/.ProbeActivity
+Starting: Intent { cmp=io.padtap/.ProbeActivity }
+Status: ok
+LaunchState: WARM
+Activity: io.padtap/.ProbeActivity
+TotalTime: 49
+WaitTime: 53
+Complete
++ sleep 1
++ CFG='{"profiles":[{"name":"E2E","btns":{"304":{"t":0,"x":0.5,"y":0.3,"m":1,"i":100,"s":64},"307":{"t":0,"x":0.5,"y":0.45,"m":0,"s":96}},"sticks":[{"m":2,"cx":0.25,"cy":0.75,"r":0.15,"d":0.1},{"m":3,"cx":0.75,"cy":0.75,"r":0.15,"u":true,"d":0.1,"sp":1}]}]}'
+++ printf %s '{"profiles":[{"name":"E2E","btns":{"304":{"t":0,"x":0.5,"y":0.3,"m":1,"i":100,"s":64},"307":{"t":0,"x":0.5,"y":0.45,"m":0,"s":96}},"sticks":[{"m":2,"cx":0.25,"cy":0.75,"r":0.15,"d":0.1},{"m":3,"cx":0.75,"cy":0.75,"r":0.15,"u":true,"d":0.1,"sp":1}]}]}'
+++ base64 -w0
++ B64=eyJwcm9maWxlcyI6W3sibmFtZSI6IkUyRSIsImJ0bnMiOnsiMzA0Ijp7InQiOjAsIngiOjAuNSwieSI6MC4zLCJtIjoxLCJpIjoxMDAsInMiOjY0fSwiMzA3Ijp7InQiOjAsIngiOjAuNSwieSI6MC40NSwibSI6MCwicyI6OTZ9fSwic3RpY2tzIjpbeyJtIjoyLCJjeCI6MC4yNSwiY3kiOjAuNzUsInIiOjAuMTUsImQiOjAuMX0seyJtIjozLCJjeCI6MC43NSwiY3kiOjAuNzUsInIiOjAuMTUsInUiOnRydWUsImQiOjAuMSwic3AiOjF9XX1dfQ==
++ adb shell am broadcast -a io.padtap.IMPORT_CONFIG -n io.padtap/.ConfigReceiver --es b64 eyJwcm9maWxlcyI6W3sibmFtZSI6IkUyRSIsImJ0bnMiOnsiMzA0Ijp7InQiOjAsIngiOjAuNSwieSI6MC4zLCJtIjoxLCJpIjoxMDAsInMiOjY0fSwiMzA3Ijp7InQiOjAsIngiOjAuNSwieSI6MC40NSwibSI6MCwicyI6OTZ9fSwic3RpY2tzIjpbeyJtIjoyLCJjeCI6MC4yNSwiY3kiOjAuNzUsInIiOjAuMTUsImQiOjAuMX0seyJtIjozLCJjeCI6MC43NSwiY3kiOjAuNzUsInIiOjAuMTUsInUiOnRydWUsImQiOjAuMSwic3AiOjF9XX1dfQ==
+Broadcasting: Intent { act=io.padtap.IMPORT_CONFIG flg=0x400000 cmp=io.padtap/.ConfigReceiver (has extras) }
+Broadcast completed: result=0
++ sleep 1
++ adb logcat -c
++ PADPID=5342
++ sleep 11
++ adb shell 'CLASSPATH=/data/app/~~h0ljjw64Xbquh8-L4GBZSg==/io.padtap-UeeY9U-NDIE_lj9_08WRPQ==/base.apk app_process -Dpadtap.lib=/data/app/~~h0ljjw64Xbquh8-L4GBZSg==/io.padtap-UeeY9U-NDIE_lj9_08WRPQ==/lib/x86_64/libpadtap.so -Dpadtap.mode=pad2 /system/bin io.padtap.SelfTest'
++ adb exec-out screencap -p
++ sleep 0.5
++ adb shell input tap 339 338
++ sleep 1.3
++ adb exec-out screencap -p
++ sleep 3.0
++ adb exec-out screencap -p
++ wait 5342
++ cat pad2.log
+pad2 fd=45
+T L-joy
+T R-swipe
+T A-turbo
+T setup-on
+T select-A
+T setup-off
+T done
++ adb logcat -d -s PadTapProbe:I
++ cat e2e2-probe.log
+--------- beginning of main
+11-30 21:36:13.737  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=180 y=1080
+11-30 21:36:13.764  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=338 y=1080
+11-30 21:36:13.780  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=288 y=1080
+11-30 21:36:14.581  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=288 y=1080
+11-30 21:36:15.331  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=540 y=1080
+11-30 21:36:15.364  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=1062
+11-30 21:36:15.380  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=1036
+11-30 21:36:15.397  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=1017
+11-30 21:36:15.414  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=999
+11-30 21:36:15.430  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=981
+11-30 21:36:15.447  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=963
+11-30 21:36:15.468  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=947
+11-30 21:36:15.480  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=928
+11-30 21:36:15.497  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=909
+11-30 21:36:15.514  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=892
+11-30 21:36:15.530  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=873
+11-30 21:36:15.547  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=856
+11-30 21:36:15.564  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=837
+11-30 21:36:15.580  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=819
+11-30 21:36:15.597  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=801
+11-30 21:36:15.614  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=785
+11-30 21:36:15.630  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=769
+11-30 21:36:15.647  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=747
+11-30 21:36:15.664  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=729
+11-30 21:36:15.680  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=712
+11-30 21:36:15.697  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=693
+11-30 21:36:15.714  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=676
+11-30 21:36:15.730  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=657
+11-30 21:36:15.747  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=639
+11-30 21:36:15.764  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=621
+11-30 21:36:15.780  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=604
+11-30 21:36:15.797  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=586
+11-30 21:36:15.814  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=568
+11-30 21:36:15.830  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=549
+11-30 21:36:15.847  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=531
+11-30 21:36:15.864  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=513
+11-30 21:36:15.880  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=495
+11-30 21:36:15.897  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=477
+11-30 21:36:15.914  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=459
+11-30 21:36:15.930  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=441
+11-30 21:36:15.947  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=423
+11-30 21:36:15.964  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=405
+11-30 21:36:15.980  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=387
+11-30 21:36:15.997  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=369
+11-30 21:36:16.014  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=351
+11-30 21:36:16.030  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=333
+11-30 21:36:16.047  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=315
+11-30 21:36:16.064  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=297
+11-30 21:36:16.080  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=279
+11-30 21:36:16.097  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=261
+11-30 21:36:16.114  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=243
+11-30 21:36:16.130  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=226
+11-30 21:36:16.147  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=207
+11-30 21:36:16.164  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=191
+11-30 21:36:16.180  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=171
+11-30 21:36:16.197  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=153
+11-30 21:36:16.214  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=137
+11-30 21:36:16.231  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=117
+11-30 21:36:16.247  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=99
+11-30 21:36:16.264  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=81
+11-30 21:36:16.280  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=63
+11-30 21:36:16.297  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=45
+11-30 21:36:16.314  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=27
+11-30 21:36:16.330  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=9
+11-30 21:36:16.347  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=-8
+11-30 21:36:16.364  3229  3229 I PadTapProbe: touch ACTION_MOVE n=1 x=540 y=0
+11-30 21:36:16.381  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=540 y=0
+11-30 21:36:17.131  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=360 y=432
+11-30 21:36:17.189  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=360 y=432
+11-30 21:36:17.232  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=360 y=432
+11-30 21:36:17.285  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=360 y=432
+11-30 21:36:17.337  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=360 y=432
+11-30 21:36:17.385  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=360 y=432
+11-30 21:36:17.434  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=360 y=432
+11-30 21:36:17.483  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=360 y=432
+11-30 21:36:17.535  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=360 y=432
+11-30 21:36:17.584  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=360 y=432
+11-30 21:36:17.635  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=360 y=432
+11-30 21:36:17.684  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=360 y=432
+11-30 21:36:17.735  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=360 y=432
+11-30 21:36:17.783  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=360 y=432
+11-30 21:36:17.833  3229  3229 I PadTapProbe: touch ACTION_DOWN n=1 x=360 y=432
+11-30 21:36:17.885  3229  3229 I PadTapProbe: touch ACTION_UP n=1 x=360 y=432
++ python3 -
++ tee -a e2e.log
+E2E2 PASS joystick touch-down at center
+E2E2 PASS joystick moves to circle edge
+E2E2 PASS joystick settles at edge (288)
+E2E2 PASS swipe touch-down at center
+E2E2 PASS swipe goes beyond radius (unlimited)
+E2E2 PASS turbo repeats (8 taps in ~0.8s hold)
+E2E2 ALL PASS

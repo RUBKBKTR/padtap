@@ -1,0 +1,7 @@
+--------- beginning of main
+11-30 21:33:24.575  2789  2789 I PadTapProbe: key KEYCODE_BUTTON_X
+11-30 21:33:25.367  2789  2789 I PadTapProbe: touch ACTION_DOWN n=1 x=160 y=320
+11-30 21:33:25.490  2789  2789 I PadTapProbe: touch ACTION_MOVE n=1 x=220 y=350
+11-30 21:33:25.608  2789  2789 I PadTapProbe: touch ACTION_POINTER_DOWN(1) n=2 x=220 y=350
+11-30 21:33:25.729  2789  2789 I PadTapProbe: touch ACTION_POINTER_UP(1) n=2 x=220 y=350
+11-30 21:33:25.851  2789  2789 I PadTapProbe: touch ACTION_UP n=1 x=220 y=350
